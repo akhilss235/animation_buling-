@@ -1,4 +1,7 @@
+'use client';
+
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 
 export default function Testimonials() {
   const testimonialsList = [
@@ -28,12 +31,41 @@ export default function Testimonials() {
     }
   ];
 
+  const gridVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.1
+      }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 30 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.8,
+        ease: [0.16, 1, 0.3, 1]
+      }
+    }
+  };
+
   return (
-    <section id="testimonials" className="py-24 md:py-32 bg-[#0D0D0D]">
+    <section id="testimonials" className="py-24 md:py-32 bg-[#0D0D0D] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         
         {/* Section Title */}
-        <div className="flex flex-col items-center text-center gap-4 mb-16 md:mb-24">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col items-center text-center gap-4 mb-16 md:mb-24"
+        >
           <div className="flex items-center gap-3">
             <span className="w-8 h-px bg-gold"></span>
             <span className="text-xs font-semibold tracking-[0.25em] uppercase text-gold">Endorsements</span>
@@ -45,14 +77,22 @@ export default function Testimonials() {
           <p className="text-sm text-gray-400 font-light max-w-lg mt-2">
             Reviews from luxury property developers, gallery directors, and high-end enterprise firms.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Testimonials Grid (No carousel) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="testimonials-grid">
+        {/* Testimonials Grid (Staggered Entrance) */}
+        <motion.div
+          variants={gridVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: '-100px' }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          id="testimonials-grid"
+        >
           {testimonialsList.map((item) => (
-            <div
+            <motion.div
               key={item.id}
               id={item.id}
+              variants={cardVariants}
               className="glass-card p-8 md:p-10 rounded-2xl flex flex-col justify-between gap-8 cursor-default"
             >
               {/* Quote Icon & Rating */}
@@ -80,7 +120,6 @@ export default function Testimonials() {
 
               {/* Client Info Block */}
               <div className="flex items-center gap-4 pt-4 border-t border-white/5">
-                {/* Avatar / Profile picture */}
                 {item.image ? (
                   <div className="relative w-12 h-12 rounded-full overflow-hidden border border-gold/20 flex-shrink-0">
                     <Image
@@ -97,7 +136,6 @@ export default function Testimonials() {
                   </div>
                 )}
 
-                {/* Name & Company */}
                 <div className="flex flex-col">
                   <span className="text-xs font-bold text-white uppercase tracking-wider">
                     {item.name}
@@ -108,9 +146,9 @@ export default function Testimonials() {
                 </div>
               </div>
 
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
       </div>
     </section>

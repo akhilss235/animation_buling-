@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -22,12 +23,18 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 bg-[#0A0A0A] border-t border-white/5">
+    <section id="contact" className="py-24 md:py-32 bg-[#0A0A0A] border-t border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           
           {/* Left Column: Contact Information */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-10">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 flex flex-col justify-between gap-10"
+          >
             <div className="flex flex-col gap-6">
               <div className="flex items-center gap-3">
                 <span className="w-8 h-px bg-gold"></span>
@@ -92,10 +99,16 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Right Column: Luxury Form */}
-          <div className="lg:col-span-7">
+          {/* Right Column: Animated Luxury Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
+          >
             <div className="p-8 md:p-12 rounded-3xl bg-white/[0.01] border border-white/5 shadow-2xl relative">
               <form onSubmit={handleSubmit} className="flex flex-col gap-6" id="contact-form">
                 
@@ -180,24 +193,31 @@ export default function Contact() {
                   </button>
                 </div>
 
-                {/* Success Banner */}
-                {status === 'success' && (
-                  <div className="absolute inset-0 bg-[#0A0A0A]/95 rounded-3xl z-10 flex flex-col items-center justify-center text-center p-8 transition-opacity duration-300">
-                    <span className="w-12 h-12 rounded-full border border-gold flex items-center justify-center text-gold mb-4">
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75 6 6 9-13.5"></path>
-                      </svg>
-                    </span>
-                    <h3 className="text-lg font-bold text-white uppercase tracking-wider mb-2">Inquiry Submitted</h3>
-                    <p className="text-xs text-gray-400 font-light max-w-xs leading-relaxed">
-                      Thank you for contacting AURA. One of our lead architectural directors will review your brief and respond within 24 hours.
-                    </p>
-                  </div>
-                )}
+                {/* Success Banner with AnimatePresence */}
+                <AnimatePresence>
+                  {status === 'success' && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      className="absolute inset-0 bg-[#0A0A0A]/95 rounded-3xl z-10 flex flex-col items-center justify-center text-center p-8"
+                    >
+                      <span className="w-12 h-12 rounded-full border border-gold flex items-center justify-center text-gold mb-4">
+                        <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75 6 6 9-13.5"></path>
+                        </svg>
+                      </span>
+                      <h3 className="text-lg font-bold text-white uppercase tracking-wider mb-2">Inquiry Submitted</h3>
+                      <p className="text-xs text-gray-400 font-light max-w-xs leading-relaxed">
+                        Thank you for contacting AURA. One of our lead architectural directors will review your brief and respond within 24 hours.
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
               </form>
             </div>
-          </div>
+          </motion.div>
 
         </div>
       </div>

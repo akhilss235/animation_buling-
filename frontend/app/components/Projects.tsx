@@ -1,4 +1,7 @@
+'use client';
+
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 
 export default function Projects() {
   const projectsList = [
@@ -25,12 +28,41 @@ export default function Projects() {
     }
   ];
 
+  const gridVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.12,
+        delayChildren: 0.1
+      }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 40 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.8,
+        ease: [0.16, 1, 0.3, 1]
+      }
+    }
+  };
+
   return (
-    <section id="projects" className="py-24 md:py-32 bg-[#0D0D0D]">
+    <section id="projects" className="py-24 md:py-32 bg-[#0D0D0D] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         
         {/* Section Title */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 md:mb-24">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 md:mb-24"
+        >
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
               <span className="w-8 h-px bg-gold"></span>
@@ -43,19 +75,26 @@ export default function Projects() {
           <p className="text-xs md:text-sm text-gray-400 font-light max-w-sm">
             Explore a curated selection of our work across structural design, premium interiors, and digital identities.
           </p>
-        </div>
+        </motion.div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+        <motion.div
+          variants={gridVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: '-100px' }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          id="projects-grid"
+        >
           {projectsList.map((project) => (
-            <div
+            <motion.div
               key={project.id}
               id={project.id}
+              variants={cardVariants}
               className="flex flex-col bg-white/[0.01] border border-white/5 rounded-2xl overflow-hidden hover:border-gold/20 transition-all duration-300 group cursor-pointer"
             >
               {/* Image Container */}
               <div className="relative aspect-[4/3] w-full overflow-hidden">
-                {/* Thin overlay inside */}
                 <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-300 z-10" />
                 <Image
                   src={project.image}
@@ -69,17 +108,14 @@ export default function Projects() {
               {/* Card Body */}
               <div className="p-6 md:p-8 flex flex-col flex-grow gap-4">
                 <div className="flex flex-col gap-2">
-                  {/* Category */}
                   <span className="text-[10px] font-bold tracking-[0.2em] text-gold uppercase">
                     {project.category}
                   </span>
-                  {/* Title */}
                   <h3 className="text-lg md:text-xl font-bold text-white tracking-wide uppercase group-hover:text-gold transition-colors duration-300">
                     {project.title}
                   </h3>
                 </div>
 
-                {/* Description */}
                 <p className="text-xs md:text-sm text-gray-400 font-light leading-relaxed">
                   {project.desc}
                 </p>
@@ -97,9 +133,9 @@ export default function Projects() {
                   </span>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
       </div>
     </section>

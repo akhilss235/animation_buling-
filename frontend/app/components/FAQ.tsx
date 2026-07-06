@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export default function FAQ() {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
@@ -29,11 +30,17 @@ export default function FAQ() {
   };
 
   return (
-    <section id="faq" className="py-24 md:py-32 bg-[#0D0D0D]">
+    <section id="faq" className="py-24 md:py-32 bg-[#0D0D0D] overflow-hidden">
       <div className="max-w-4xl mx-auto px-6">
         
         {/* Section Title */}
-        <div className="flex flex-col items-center text-center gap-4 mb-16 md:mb-20">
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col items-center text-center gap-4 mb-16 md:mb-20"
+        >
           <div className="flex items-center gap-3">
             <span className="w-8 h-px bg-gold"></span>
             <span className="text-xs font-semibold tracking-[0.25em] uppercase text-gold">Inquiries</span>
@@ -42,7 +49,7 @@ export default function FAQ() {
           <h2 id="faq-title" className="text-3xl sm:text-4xl font-bold tracking-tight text-white uppercase">
             Frequently Asked <span className="text-gold font-light italic">Questions</span>
           </h2>
-        </div>
+        </motion.div>
 
         {/* Accordion List */}
         <div className="flex flex-col border-t border-white/5" id="faq-accordion-list">
@@ -60,14 +67,14 @@ export default function FAQ() {
                   aria-expanded={isOpen}
                   aria-controls={`faq-answer-${idx}`}
                   id={`faq-btn-${idx}`}
-                  className="w-full flex items-center justify-between py-6 text-left text-white hover:text-gold transition-colors duration-300 focus:outline-none"
+                  className="w-full flex items-center justify-between py-6 text-left text-white hover:text-gold transition-colors duration-300 focus:outline-none group"
                 >
                   <span className="text-sm md:text-base font-bold uppercase tracking-wide">
                     {item.q}
                   </span>
                   
                   {/* Rotating Toggle Icon */}
-                  <span className="flex-shrink-0 ml-4 p-1 rounded-full border border-white/10 text-gray-400 group-hover:text-gold">
+                  <span className="flex-shrink-0 ml-4 p-1 rounded-full border border-white/10 text-gray-400 group-hover:text-gold group-hover:border-gold/30 transition-colors duration-300">
                     <svg
                       className={`w-4 h-4 transform transition-transform duration-300 ${isOpen ? 'rotate-45 text-gold border-gold/30' : 'rotate-0'}`}
                       fill="none"
@@ -81,19 +88,23 @@ export default function FAQ() {
                   </span>
                 </button>
 
-                {/* Accordion Body with smooth Grid-rows animation */}
-                <div
+                {/* Accordion Body with Framer Motion height transitions */}
+                <motion.div
                   id={`faq-answer-${idx}`}
                   role="region"
                   aria-labelledby={`faq-btn-${idx}`}
-                  className={`grid transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100 mb-6' : 'grid-rows-[0fr] opacity-0 pointer-events-none'}`}
+                  initial={false}
+                  animate={{
+                    height: isOpen ? 'auto' : 0,
+                    opacity: isOpen ? 1 : 0
+                  }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  className="overflow-hidden"
                 >
-                  <div className="overflow-hidden">
-                    <p className="text-xs md:text-sm text-gray-400 font-light leading-relaxed pr-6 md:pr-12">
-                      {item.a}
-                    </p>
-                  </div>
-                </div>
+                  <p className="pb-6 text-xs md:text-sm text-gray-400 font-light leading-relaxed pr-6 md:pr-12">
+                    {item.a}
+                  </p>
+                </motion.div>
               </div>
             );
           })}

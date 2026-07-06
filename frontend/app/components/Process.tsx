@@ -1,3 +1,7 @@
+'use client';
+
+import { motion } from 'framer-motion';
+
 export default function Process() {
   const stepsList = [
     {
@@ -52,12 +56,40 @@ export default function Process() {
     }
   ];
 
+  const containerVariants = {
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren: 0.12
+      }
+    }
+  };
+
+  const nodeVariants = {
+    hidden: { opacity: 0, scale: 0.8, y: 20 },
+    show: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: [0.16, 1, 0.3, 1]
+      }
+    }
+  };
+
   return (
-    <section id="process" className="py-24 md:py-32 bg-[#0A0A0A] border-y border-white/5">
+    <section id="process" className="py-24 md:py-32 bg-[#0A0A0A] border-y border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         
         {/* Section Title */}
-        <div className="flex flex-col items-center text-center gap-4 mb-20 md:mb-28">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col items-center text-center gap-4 mb-20 md:mb-28"
+        >
           <div className="flex items-center gap-3">
             <span className="w-8 h-px bg-gold"></span>
             <span className="text-xs font-semibold tracking-[0.25em] uppercase text-gold">Our Blueprint</span>
@@ -69,30 +101,41 @@ export default function Process() {
           <p className="text-sm text-gray-400 font-light max-w-lg mt-2">
             A linear progression of high-integrity checkpoints designed to assure architectural excellence.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Timeline (Horizontal on desktop, vertical on mobile) */}
+        {/* Timeline */}
         <div className="relative" id="process-timeline">
-          {/* Horizontal Connecting Line (Desktop) */}
-          <div className="hidden lg:block absolute top-[44px] left-[5%] right-[5%] h-px bg-gradient-to-r from-gold/5 via-gold/30 to-gold/5 z-0" />
+          {/* Horizontal Connecting Line (Desktop) with grow animation */}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
+            className="hidden lg:block absolute top-[44px] left-[5%] right-[5%] h-px bg-gradient-to-r from-gold/5 via-gold/30 to-gold/5 z-0 origin-left"
+          />
 
           {/* Timeline Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-8 relative z-10">
-            {stepsList.map((step, index) => (
-              <div
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: '-100px' }}
+            className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-8 relative z-10"
+          >
+            {stepsList.map((step) => (
+              <motion.div
                 key={step.num}
                 id={`process-step-${step.num}`}
+                variants={nodeVariants}
                 className="flex flex-col items-center lg:items-start text-center lg:text-left gap-4 group"
               >
                 {/* Timeline Node & Icon */}
                 <div className="relative">
-                  {/* Outer circle decoration */}
                   <div className="w-[88px] h-[88px] rounded-full bg-[#111111] border border-white/5 flex items-center justify-center group-hover:border-gold/50 transition-colors duration-300 shadow-xl">
                     <div className="w-[72px] h-[72px] rounded-full bg-[#0D0D0D] border border-white/5 flex items-center justify-center">
                       {step.icon}
                     </div>
                   </div>
-                  {/* Floating gold number badge */}
                   <span className="absolute -top-1.5 -right-1.5 bg-gold text-black text-[10px] font-black w-6 h-6 rounded-full flex items-center justify-center shadow-md">
                     {step.num}
                   </span>
@@ -107,9 +150,9 @@ export default function Process() {
                     {step.desc}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
 
       </div>

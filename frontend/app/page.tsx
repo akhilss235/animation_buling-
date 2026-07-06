@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import DetailsPrice from './components/DetailsPrice';
 import TrustedCompanies from './components/TrustedCompanies';
 import About from './components/About';
 import Services from './components/Services';
@@ -28,40 +29,43 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="bg-[#0D0D0D] text-[#F5F5F7] min-h-screen flex flex-col font-sans antialiased selection:bg-gold selection:text-black">
+    <div className="bg-[#0D0D0D] text-[#F5F5F7] min-h-screen flex flex-col font-sans antialiased selection:bg-gold selection:text-black selection:bg-gold/80">
       {/* Navigation Header */}
       <Navbar />
 
       {/* Main Content Area */}
       <main className="flex-grow">
-        {/* 1. Hero Section (Static) */}
+        {/* 1. Immersive Scroll-Scrubbed Hero Section */}
         <Hero />
 
-        {/* 2. Trusted Companies */}
+        {/* 2. Custom Details & Pricing Brochure Section */}
+        <DetailsPrice />
+
+        {/* 3. Trusted Companies */}
         <TrustedCompanies />
 
-        {/* 3. About Section */}
+        {/* 4. About Section */}
         <About />
 
-        {/* 4. Services Section */}
+        {/* 5. Services Section */}
         <Services />
 
-        {/* 5. Featured Projects */}
+        {/* 6. Featured Projects */}
         <Projects />
 
-        {/* 6. Work Process Timeline */}
+        {/* 7. Work Process Timeline */}
         <Process />
 
-        {/* 7. Testimonials */}
+        {/* 8. Testimonials */}
         <Testimonials />
 
-        {/* 8. Skills & Expertise */}
+        {/* 9. Skills & Expertise */}
         <Skills />
 
-        {/* 9. FAQ Accordion */}
+        {/* 10. FAQ Accordion */}
         <FAQ />
 
-        {/* 10. Contact Section & Form */}
+        {/* 11. Contact Section & Form */}
         <Contact />
       </main>
 
@@ -70,4 +74,5 @@ export default function Home() {
     </div>
   );
 }
+
 

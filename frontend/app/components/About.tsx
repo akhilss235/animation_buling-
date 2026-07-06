@@ -1,4 +1,7 @@
+'use client';
+
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 
 export default function About() {
   const highlights = [
@@ -7,13 +10,40 @@ export default function About() {
     { title: 'Client-Centric Collaboration', desc: 'Facilitating an immersive design dialogue from initial discovery to delivery.' }
   ];
 
+  const containerVariants = {
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren: 0.15
+      }
+    }
+  };
+
+  const childVariants = {
+    hidden: { opacity: 0, y: 25 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.8,
+        ease: [0.16, 1, 0.3, 1]
+      }
+    }
+  };
+
   return (
-    <section id="about" className="py-24 md:py-32 bg-[#0D0D0D]">
+    <section id="about" className="py-24 md:py-32 bg-[#0D0D0D] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
-          {/* Left Column: Large Image */}
-          <div className="lg:col-span-6 relative h-[400px] sm:h-[500px] lg:h-[600px] w-full rounded-2xl overflow-hidden border border-white/5 shadow-2xl group">
+          {/* Left Column: Animated Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 relative h-[400px] sm:h-[500px] lg:h-[600px] w-full rounded-2xl overflow-hidden border border-white/5 shadow-2xl group"
+          >
             <div className="absolute inset-0 border border-gold/15 rounded-2xl z-10 pointer-events-none m-3 group-hover:border-gold/30 transition-colors duration-300" />
             <Image
               src="/image/luxury/about_studio.png"
@@ -22,11 +52,18 @@ export default function About() {
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
             />
-          </div>
+          </motion.div>
 
-          {/* Right Column: Text & Content */}
-          <div className="lg:col-span-6 flex flex-col gap-6 md:gap-8">
-            <div className="flex flex-col gap-3">
+          {/* Right Column: Animated Text & Content */}
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: '-100px' }}
+            className="lg:col-span-6 flex flex-col gap-6 md:gap-8"
+          >
+            {/* Title Block */}
+            <motion.div variants={childVariants} className="flex flex-col gap-3">
               <div className="flex items-center gap-3">
                 <span className="w-8 h-px bg-gold"></span>
                 <span className="text-xs font-semibold tracking-[0.25em] uppercase text-gold">Who We Are</span>
@@ -35,23 +72,23 @@ export default function About() {
                 A Synthesis of <br />
                 <span className="text-gold font-light italic">Art & Structure</span>
               </h2>
-            </div>
+            </motion.div>
 
             {/* Company Introduction */}
-            <p id="about-intro" className="text-sm md:text-base text-gray-400 font-light leading-relaxed">
+            <motion.p variants={childVariants} id="about-intro" className="text-sm md:text-base text-gray-400 font-light leading-relaxed">
               Founded in 2016, AURA is an international architectural design firm specializing in high-end residential interiors and commercial brand spaces. We operate at the intersection of stark minimalism and comfortable luxury, ensuring every line has a purpose and every space evokes emotion.
-            </p>
+            </motion.p>
 
             {/* Mission */}
-            <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5" id="about-mission">
+            <motion.div variants={childVariants} className="p-6 rounded-2xl bg-white/[0.02] border border-white/5" id="about-mission">
               <h3 className="text-xs font-bold tracking-widest text-gold uppercase mb-2">Our Mission</h3>
               <p className="text-xs md:text-sm text-gray-300 leading-relaxed font-light">
                 To elevate the human experience through pure, elegant spatial designs that honor their environment and project a quiet, sovereign beauty.
               </p>
-            </div>
+            </motion.div>
 
             {/* Experience Highlights */}
-            <div className="flex flex-col gap-4" id="about-highlights">
+            <motion.div variants={childVariants} className="flex flex-col gap-4" id="about-highlights">
               <h3 className="text-xs font-bold tracking-widest text-gray-400 uppercase">Studio Competencies</h3>
               <ul className="flex flex-col gap-4">
                 {highlights.map((item, idx) => (
@@ -68,10 +105,10 @@ export default function About() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
 
             {/* Download Button */}
-            <div className="pt-2">
+            <motion.div variants={childVariants} className="pt-2">
               <a
                 href="#download-profile"
                 id="about-btn-download"
@@ -82,9 +119,9 @@ export default function About() {
                 </svg>
                 Download Company Profile
               </a>
-            </div>
+            </motion.div>
 
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
